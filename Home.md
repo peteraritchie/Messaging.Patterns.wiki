@@ -4,7 +4,7 @@ The Messaging.Patterns library provides implementations of Message.Primitive typ
 # Recipes
 See also https://github.com/peteraritchie/Messaging.Primitives/wiki
 
-See [Reference Messages](#reference-message) for details of message used in these recipes.
+See [Reference Messages](#reference-messages) for details of message used in these recipes.
 ## Log information about each message received
 	// Use an instance of LoggingBus wherever IBus is needed
 	public class LoggingBus : Bus
