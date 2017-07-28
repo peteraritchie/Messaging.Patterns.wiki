@@ -37,7 +37,8 @@ public void ForwardMessagesToQueue(IBus bus, MessageQueue messageQueue)
 		new ActionConsumer<GetLastTradePriceCommand>(
 			message=>messageQueue.Send(message)));
 }
-// bus.Handle(new GetLastTracePriceCommand{Symbol="MSFT"}) will now forward the message to MSMQ.
+// bus.Handle(new GetLastTracePriceCommand{Symbol="MSFT"}) will
+// now forward the message to MSMQ.
 ```
 ## Handle a GetLastTradePriceCommand, send an event when it is received, and an event when processing is completed or and event that exception occurred
 ```csharp
