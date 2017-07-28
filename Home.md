@@ -49,9 +49,12 @@ public class GetLastTradePriceCommandHandler :
 	IProducer<GetLastTradePriceCommandCompletedEvent>,
 	IProducer<GetLastTradePriceCommandExceptionErrorEvent>
 {
-	private IConsumer<GetLastTradePriceCommandReceivedEvent> _receivedEventConsumer;
-	private IConsumer<GetLastTradePriceCommandCompletedEvent> _completedEventConsumer;
-	private IConsumer<GetLastTradePriceCommandExceptionErrorEvent> _errorEventConsumer;
+	private IConsumer<GetLastTradePriceCommandReceivedEvent> 
+		_receivedEventConsumer;
+	private IConsumer<GetLastTradePriceCommandCompletedEvent> 
+		_completedEventConsumer;
+	private IConsumer<GetLastTradePriceCommandExceptionErrorEvent> 
+		_errorEventConsumer;
 
 	public void Handle(GetLastTradePriceCommand message)
 	{
