@@ -33,7 +33,9 @@ public class LoggingBus : Bus
 ```csharp
 public void ForwardMessagesToQueue(IBus bus, MessageQueue messageQueue)
 {
-	bus.AddHandler(new ActionConsumer<GetLastTradePriceCommand>(message=>messageQueue.Send(message)));
+	bus.AddHandler(
+		new ActionConsumer<GetLastTradePriceCommand>(
+			message=>messageQueue.Send(message)));
 }
 // bus.Handle(new GetLastTracePriceCommand{Symbol="MSFT"}) will now forward the message to MSMQ.
 ```
