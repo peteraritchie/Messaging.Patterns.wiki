@@ -67,7 +67,8 @@ public class GetLastTradePriceCommandHandler :
 		{
 			var errorEventConsumer = _errorEventConsumer;
 			errorEventConsumer.Handle(
-				new GetLastTradePriceCommandExceptionErrorEvent(message, ex));
+				new GetLastTradePriceCommandExceptionErrorEvent(
+					message, ex));
 			throw;
 		}
 
