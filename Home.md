@@ -1,3 +1,6 @@
+# About
+The Messaging.Patterns library provides implementations of Message.Primitive types to promote message/event-oriented design in .NET.  The main goal is to facilitate a composable message-oriented application by separating the responsibilities of routing message from handling/processing messages.
+
 # Recipes
 See also https://github.com/peteraritchie/Messaging.Primitives/wiki
 ## Reference Messages
