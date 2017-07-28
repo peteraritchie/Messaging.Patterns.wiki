@@ -3,62 +3,8 @@ The Messaging.Patterns library provides implementations of Message.Primitive typ
 
 # Recipes
 See also https://github.com/peteraritchie/Messaging.Primitives/wiki
-## Reference Messages
-	/// <summary> Command that models that a GetLastTradePrice command. </summary>
-	[Serializable]
-	public class GetLastTradePriceCommand : IMessage
-	{
-		/// <summary><seealso cref="IMessage.CorrelationId"/></summary>
-		public string CorrelationId { get; set; }
-		/// <summary>The symbol name whose last trace price to retrieve.</summary>
-		public string Symbol { get; set; }
-	}
 
-	/// <summary> Event that models that a GetLastTradePriceCommand message was received. </summary>
-	[Serializable]
-	public class GetLastTradePriceCommandReceivedEvent : IEvent
-	{
-		public GetLastTradePriceCommandReceivedEvent(GetLastTradePriceCommand command)
-		{
-			CorrelationId = command.CorrelationId;
-			OccurredDateTime = DateTime.UtcNow;
-		}
-
-		public string CorrelationId { get; set; }
-		public DateTime OccurredDateTime { get; set; }
-	}
-
-	/// <summary> Event that models that a GetLastTradePriceCommand message was processed completely. </summary>
-	[Serializable]
-	public class GetLastTradePriceCommandCompletedEvent : IEvent
-	{
-		public GetLastTradePriceCommandCompletedEvent(GetLastTradePriceCommand command)
-		{
-			CorrelationId = command.CorrelationId;
-			OccurredDateTime = DateTime.UtcNow;
-		}
-
-		public string CorrelationId { get; set; }
-		public DateTime OccurredDateTime { get; set; }
-	}
-
-	/// <summary> Event that models that an exception occurred
-	/// while processing a GetLastTradePriceCommand message. </summary>
-	[Serializable]
-	public class GetLastTradePriceCommandExceptionErrorEvent : IEvent
-	{
-		public GetLastTradePriceCommandExceptionErrorEvent(GetLastTradePriceCommand command, Exception ex)
-		{
-			CorrelationId = command.CorrelationId;
-			OccurredDateTime = DateTime.UtcNow;
-			Exception = ex;
-		}
-
-		public string CorrelationId { get; set; }
-		public DateTime OccurredDateTime { get; set; }
-		public Exception Exception { get; set; }
-	}
-
+See [Reference Messages](#reference-message) for details of message used in these recipes.
 ## Log information about each message received
 	// Use an instance of LoggingBus wherever IBus is needed
 	public class LoggingBus : Bus
@@ -134,3 +80,60 @@ See also https://github.com/peteraritchie/Messaging.Primitives/wiki
 		}
 	}
 	// assumes "bus.AddHandler(new GetLastTradePriceCommandHandler())" is called somewhere
+
+## Reference Messages
+	/// <summary> Command that models that a GetLastTradePrice command. </summary>
+	[Serializable]
+	public class GetLastTradePriceCommand : IMessage
+	{
+		/// <summary><seealso cref="IMessage.CorrelationId"/></summary>
+		public string CorrelationId { get; set; }
+		/// <summary>The symbol name whose last trace price to retrieve.</summary>
+		public string Symbol { get; set; }
+	}
+
+	/// <summary> Event that models that a GetLastTradePriceCommand message was received. </summary>
+	[Serializable]
+	public class GetLastTradePriceCommandReceivedEvent : IEvent
+	{
+		public GetLastTradePriceCommandReceivedEvent(GetLastTradePriceCommand command)
+		{
+			CorrelationId = command.CorrelationId;
+			OccurredDateTime = DateTime.UtcNow;
+		}
+
+		public string CorrelationId { get; set; }
+		public DateTime OccurredDateTime { get; set; }
+	}
+
+	/// <summary> Event that models that a GetLastTradePriceCommand message was processed completely. </summary>
+	[Serializable]
+	public class GetLastTradePriceCommandCompletedEvent : IEvent
+	{
+		public GetLastTradePriceCommandCompletedEvent(GetLastTradePriceCommand command)
+		{
+			CorrelationId = command.CorrelationId;
+			OccurredDateTime = DateTime.UtcNow;
+		}
+
+		public string CorrelationId { get; set; }
+		public DateTime OccurredDateTime { get; set; }
+	}
+
+	/// <summary> Event that models that an exception occurred
+	/// while processing a GetLastTradePriceCommand message. </summary>
+	[Serializable]
+	public class GetLastTradePriceCommandExceptionErrorEvent : IEvent
+	{
+		public GetLastTradePriceCommandExceptionErrorEvent(GetLastTradePriceCommand command, Exception ex)
+		{
+			CorrelationId = command.CorrelationId;
+			OccurredDateTime = DateTime.UtcNow;
+			Exception = ex;
+		}
+
+		public string CorrelationId { get; set; }
+		public DateTime OccurredDateTime { get; set; }
+		public Exception Exception { get; set; }
+	}
+
