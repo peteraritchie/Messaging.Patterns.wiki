@@ -25,7 +25,8 @@ public class LoggingBus : Bus
 		}
 		Trace.WriteLine(
 			$"Message type {message.GetType().Name} processed at " +
-			"{processingStartTime}. Time to process was {stopwatch.Elapsed}");
+			"{processingStartTime}. " +
+			"Time to process was {stopwatch.Elapsed}");
 	}
 }
 ```
@@ -72,17 +73,20 @@ public class GetLastTradePriceCommandHandler :
 		processedConsumer.Handle(new GetLastTradePriceCommandCompletedEvent(message));
 	}
 
-	public void AttachConsumer(IConsumer<GetLastTradePriceCommandReceivedEvent> consumer)
+	public void AttachConsumer(
+		IConsumer<GetLastTradePriceCommandReceivedEvent> consumer)
 	{
 		_receivedEventConsumer = consumer;
 	}
 
-	public void AttachConsumer(IConsumer<GetLastTradePriceCommandCompletedEvent> consumer)
+	public void AttachConsumer(
+		IConsumer<GetLastTradePriceCommandCompletedEvent> consumer)
 	{
 		_completedEventConsumer = consumer;
 	}
 
-	public void AttachConsumer(IConsumer<GetLastTradePriceCommandExceptionErrorEvent> consumer)
+	public void AttachConsumer(
+		IConsumer<GetLastTradePriceCommandExceptionErrorEvent> consumer)
 	{
 		_errorEventConsumer = consumer;
 	}
