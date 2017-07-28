@@ -56,7 +56,8 @@ public class GetLastTradePriceCommandHandler :
 	public void Handle(GetLastTradePriceCommand message)
 	{
 		var receivedConsumer = _receivedEventConsumer;
-		receivedConsumer.Handle(new GetLastTradePriceCommandReceivedEvent(message));
+		receivedConsumer.Handle(
+			new GetLastTradePriceCommandReceivedEvent(message));
 
 		try
 		{
@@ -65,12 +66,14 @@ public class GetLastTradePriceCommandHandler :
 		catch (Exception ex)
 		{
 			var errorEventConsumer = _errorEventConsumer;
-			errorEventConsumer.Handle(new GetLastTradePriceCommandExceptionErrorEvent(message, ex));
+			errorEventConsumer.Handle(
+				new GetLastTradePriceCommandExceptionErrorEvent(message, ex));
 			throw;
 		}
 
 		var processedConsumer = _completedEventConsumer;
-		processedConsumer.Handle(new GetLastTradePriceCommandCompletedEvent(message));
+		processedConsumer.Handle(
+			new GetLastTradePriceCommandCompletedEvent(message));
 	}
 
 	public void AttachConsumer(
