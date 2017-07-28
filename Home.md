@@ -101,7 +101,8 @@ public class GetLastTradePriceCommand : IMessage
 	public string Symbol { get; set; }
 }
 
-/// <summary> Event that models that a GetLastTradePriceCommand message was received. </summary>
+/// <summary> Event that models that a GetLastTradePriceCommand 
+/// message was received. </summary>
 [Serializable]
 public class GetLastTradePriceCommandReceivedEvent : IEvent
 {
@@ -115,11 +116,13 @@ public class GetLastTradePriceCommandReceivedEvent : IEvent
 	public DateTime OccurredDateTime { get; set; }
 }
 
-/// <summary> Event that models that a GetLastTradePriceCommand message was processed completely. </summary>
+/// <summary> Event that models that a GetLastTradePriceCommand message was
+/// processed completely. </summary>
 [Serializable]
 public class GetLastTradePriceCommandCompletedEvent : IEvent
 {
-	public GetLastTradePriceCommandCompletedEvent(GetLastTradePriceCommand command)
+	public GetLastTradePriceCommandCompletedEvent(
+		GetLastTradePriceCommand command)
 	{
 		CorrelationId = command.CorrelationId;
 		OccurredDateTime = DateTime.UtcNow;
@@ -134,7 +137,8 @@ public class GetLastTradePriceCommandCompletedEvent : IEvent
 [Serializable]
 public class GetLastTradePriceCommandExceptionErrorEvent : IEvent
 {
-	public GetLastTradePriceCommandExceptionErrorEvent(GetLastTradePriceCommand command, Exception ex)
+	public GetLastTradePriceCommandExceptionErrorEvent(
+		GetLastTradePriceCommand command, Exception ex)
 	{
 		CorrelationId = command.CorrelationId;
 		OccurredDateTime = DateTime.UtcNow;
