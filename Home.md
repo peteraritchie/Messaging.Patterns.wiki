@@ -23,7 +23,9 @@ public class LoggingBus : Bus
 			Trace.WriteLine($"Exception: {ex.Message}");
 			throw;
 		}
-		Trace.WriteLine($"Message type {message.GetType().Name} processed at {processingStartTime}.  Time to process was {stopwatch.Elapsed}");
+		Trace.WriteLine(
+			$"Message type {message.GetType().Name} processed at " +
+			"{processingStartTime}. Time to process was {stopwatch.Elapsed}");
 	}
 }
 ```
